@@ -19,11 +19,17 @@ export const typing = (chat_id: number) => tg("sendChatAction", { chat_id, actio
 export async function isAdmin(chat_id: number, user_id: number): Promise<boolean> {
   try { const m: any = await tg("getChatMember", { chat_id, user_id }); return m.status === "creator" || m.status === "administrator"; } catch { return false; }
 }
+export async function botVisibility(chat_id: number): Promise<{ readsAll: boolean; isAdmin: boolean }> {
+  let readsAll = false, adm = false;
+  try { const me: any = await tg("getMe"); readsAll = !!me.can_read_all_group_messages; const m: any = await tg("getChatMember", { chat_id, user_id: me.id }); adm = m.status === "administrator" || m.status === "creator"; } catch {}
+  return { readsAll, isAdmin: adm };
+}
 export const COMMANDS = [
   { command: "check", description: "Risk report for a token: /check <CA>" },
   { command: "watch", description: "Watch a token for dumps: /watch <CA>" },
   { command: "unwatch", description: "Stop watching: /unwatch <CA>" },
   { command: "list", description: "List watched tokens" },
+  { command: "autocheck", description: "Group admins: /autocheck on|off, report pasted CAs" },
   { command: "ca", description: "Show the pinned official CA" },
   { command: "setca", description: "Admins: pin the official CA: /setca <CA>" },
   { command: "help", description: "How to use this bot" },

@@ -25,3 +25,9 @@ In groups: make the bot an admin (or disable privacy mode in BotFather) so it ca
 
 ## Local test
 `npm run check -- <CA>` runs a report from `.env.local`. `npx tsx scripts/sim.ts` simulates the full command flow with an in-memory store and dry-run Telegram.
+
+## Auto-check (pasted CAs)
+- Private chat: pasting a bare CA always gets the `/check` report.
+- Groups: off by default. Admins run `/autocheck on` (stored per chat in Blob) or `/autocheck off`. Needs the bot to be a group admin or privacy mode off, otherwise it can't see plain messages; `/autocheck on` replies with a hint when that is the case.
+- Rules: at most 1 CA per message (first address that is a real token mint; wallets are skipped via getAccountInfo), same CA at most once per 10 min per chat, per-user limit of 6 s between reports and 5 per 10 min, bot messages ignored. Limits are kept in memory per server instance.
+- With an official CA set (`/setca`) and autocheck on: a different CA gets the scam warning first, then the report, with the report headed "⚠️ Not this group's official CA". The official CA itself gets a plain report and no warning.

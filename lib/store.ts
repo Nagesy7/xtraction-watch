@@ -26,7 +26,7 @@ export async function listKeys(prefix: string): Promise<string[]> {
   return out;
 }
 // Per-chat settings and watch subscriptions
-export type ChatCfg = { id: number; officialCa?: string; watches: string[] };
+export type ChatCfg = { id: number; officialCa?: string; watches: string[]; autocheck?: boolean };
 export const chatKey = (id: number) => "chat/" + id + ".json";
 export const subsKey = (ca: string) => "subs/" + ca + ".json";
 export const snapKey = (ca: string) => "snap/" + ca + ".json";

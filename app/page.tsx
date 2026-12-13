@@ -7,6 +7,7 @@ export default function Home() {
         <li><code>/check &lt;CA&gt;</code> risk report with a Low / Elevated / High verdict</li>
         <li><code>/watch &lt;CA&gt;</code> alerts every 5 minutes (up to 5 tokens per chat)</li>
         <li><code>/setca &lt;CA&gt;</code> pin the official CA in a group; scam-message warnings</li>
+        <li><code>/autocheck on</code> group admins: reply with a report whenever someone pastes a CA (in private chat, pasting a CA always gets a report)</li>
       </ul>
       <p style={{ opacity: 0.7 }}>Data only, not financial advice. Always buy by CA. Sources: Helius, RugCheck, DexScreener.</p>
     </main>
