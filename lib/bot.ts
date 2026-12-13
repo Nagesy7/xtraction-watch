@@ -11,8 +11,8 @@ const lastWarn = new Map<number, number>();
 const lastCheck = new Map<number, number>();
 
 const HELP = [
-  "<b>Pump scam-alert bot</b> 🛡",
-  "Neutral on-chain data on pump.fun style tokens: rugs, dev dumps, linked-wallet clusters, drip-selling and fake relaunch scams. No names, just wallets and numbers.",
+  "<b>🛡 Xtraction Watch</b>",
+  "Neutral on-chain data on Solana and pump.fun style tokens: rugs, dev dumps, linked-wallet clusters, drip-selling and fake relaunch scams. No names, just wallets and numbers.",
   "",
   "<b>Commands</b>",
   "/check &lt;CA&gt; — risk report (authorities, LP lock, holders, linked wallets, creator, verdict)",

@@ -1,4 +1,4 @@
-# pump-scam-alert-bot
+# Xtraction Watch (@XtractionWatchBot)
 
 Telegram bot that surfaces pump.fun extraction patterns from neutral on-chain data: unrevoked authorities, unlocked liquidity, creator and top-holder sells, linked-wallet clusters, drip-selling through fresh wallets, and fake "relaunch / send your tokens" scams. It never names or labels people. Data only, not financial advice.
 

@@ -1,4 +1,5 @@
-export const FOOTER = "Data only, not financial advice. Always buy by CA.";
+export const BRAND = "Xtraction Watch";
+export const FOOTER = "Xtraction Watch · Data only, not financial advice. Always buy by CA.";
 export const B58_RE = /[1-9A-HJ-NP-Za-km-z]{32,44}/g;
 export const isCA = (s: string) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s);
 export const esc = (s: string) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

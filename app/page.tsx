@@ -1,8 +1,8 @@
 export default function Home() {
   return (
     <main style={{ maxWidth: 680, margin: "0 auto", padding: "48px 20px", lineHeight: 1.55 }}>
-      <h1>🛡 Pump scam-alert bot</h1>
-      <p>A Telegram bot that surfaces extraction patterns on Solana memecoins using neutral on-chain data only: unrevoked authorities, unlocked liquidity, creator and top-holder sells, linked-wallet clusters, drip-selling through fresh wallets, and fake relaunch / send-your-tokens scams.</p>
+      <h1>🛡 Xtraction Watch</h1>
+      <p><b>@XtractionWatchBot</b> is a Telegram bot that surfaces extraction patterns on Solana memecoins using neutral on-chain data only: unrevoked authorities, unlocked liquidity, creator and top-holder sells, linked-wallet clusters, drip-selling through fresh wallets, and fake relaunch / send-your-tokens scams.</p>
       <ul>
         <li><code>/check &lt;CA&gt;</code> risk report with a Low / Elevated / High verdict</li>
         <li><code>/watch &lt;CA&gt;</code> alerts every 5 minutes (up to 5 tokens per chat)</li>
