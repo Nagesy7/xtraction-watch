@@ -132,5 +132,5 @@ export async function buildReport(ca: string): Promise<Report> {
   L.push(icon + " <b>Verdict: " + level + " risk</b>" + (reasons.length ? " — " + reasons.map(esc).join("; ") : " — no major red flags in the data checked"));
   L.push("<a href=\"https://dexscreener.com/solana/" + ca + "\">DexScreener</a> · <a href=\"https://rugcheck.xyz/tokens/" + ca + "\">RugCheck</a> · <a href=\"https://solscan.io/token/" + ca + "\">Solscan</a>");
   L.push("<i>" + FOOTER + "</i>");
-  return { ok: true, text: L.join("\n"), level, flags, data: { name, sym, creator, supply, decimals: mint.decimals, liq, top1, top10, score } };
+  return { ok: true, text: L.join("\n"), level, flags, data: { name, sym, creator, supply, decimals: mint.decimals, liq, top1, top10, score, clusters: nets.length, clusterWallets, clusterHold, lpLocked, creatorPct, holderCount, mintRevoked: !mint.mintAuthority, freezeRevoked: !mint.freezeAuthority, ageMs, mc: dex?.mc ?? null } };
 }

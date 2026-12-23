@@ -31,3 +31,10 @@ In groups: make the bot an admin (or disable privacy mode in BotFather) so it ca
 - Groups: off by default. Admins run `/autocheck on` (stored per chat in Blob) or `/autocheck off`. Needs the bot to be a group admin or privacy mode off, otherwise it can't see plain messages; `/autocheck on` replies with a hint when that is the case.
 - Rules: at most 1 CA per message (first address that is a real token mint; wallets are skipped via getAccountInfo), same CA at most once per 10 min per chat, per-user limit of 6 s between reports and 5 per 10 min, bot messages ignored. Limits are kept in memory per server instance.
 - With an official CA set (`/setca`) and autocheck on: a different CA gets the scam warning first, then the report, with the report headed "⚠️ Not this group's official CA". The official CA itself gets a plain report and no warning.
+
+## Qubitstead channel integration (dry-run by default)
+- `GET /api/scan?ca=<mint>` (Bearer `SCAN_API_KEY`) returns structured JSON: insider-cluster block, extraction-pattern block, market block, and grouped flags.
+- `POST /api/channel {"ca":"<mint>","post":false}` (Bearer `SCAN_API_KEY`) returns the neutral channel post preview; only `"post": true` publishes to the Qubitstead channel through the Qubitstead_bot token. Output mentioning the blocked token is refused.
+- Cron mirroring: set `QUBITSTEAD_CHANNEL_CAS=<ca1>,<ca2>` and watch alerts for those CAs (they must be /watch-ed by some chat) are also posted to the channel.
+- Extra server env: `SCAN_API_KEY`, `QUBITSTEAD_TG_BOT_TOKEN`, `QUBITSTEAD_CHANNEL_ID`, optional `QUBITSTEAD_CHANNEL_CAS`.
+- Local: `npx tsx scripts/channel-dry.ts <CA>` prints the JSON and the post preview and never posts.
